@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ABC Star Games – Letters A to M</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#E7DEF8; --sky-dot:#CBB9F0; --ink:#2A2560; --card:#FFFFFF; --edge:#2A2560;
+  --on-color:#221E52; --muted:#5E5896;
+  --sun:#FFC83D; --mint:#3DD6A6; --blue:#7FA8FF; --pink:#FF9ACB; --coral:#FF8A73;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --sky:#1D1A47; --sky-dot:#3A357A; --ink:#F4EFFF; --card:#2D2966; --edge:#0E0C2B;
+    --muted:#B9B2E8; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --sky:#1D1A47; --sky-dot:#3A357A; --ink:#F4EFFF; --card:#2D2966; --edge:#0E0C2B;
+  --muted:#B9B2E8; color-scheme: dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0; min-height:100%;
+  font-family:"Baloo 2","Comic Sans MS","Chalkboard SE","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);
+  background-color:var(--sky);
+  background-image:radial-gradient(var(--sky-dot) 2px, transparent 2.5px);
+  background-size:34px 34px;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none; -webkit-user-select:none;
+}
+button{font-family:inherit; color:inherit; cursor:pointer}
+button:focus-visible{outline:5px solid var(--blue); outline-offset:4px}
+
+/* Header */
+header{
+  display:flex; align-items:center; gap:10px;
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:20;
+  background:var(--sky);
+  padding:10px max(16px, calc((100% - 928px) / 2)) 10px;
+  border-bottom:3px solid var(--sky-dot);
+}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--sky)}
+.chip.home{background:var(--mint); color:var(--on-color); font-size:20px}
+.chip{
+  border:3px solid var(--edge); background:var(--card); border-radius:999px;
+  box-shadow:0 4px 0 var(--edge); font-size:22px; font-weight:800;
+  min-width:52px; height:52px; padding:0 14px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+}
+.chip:active{transform:translateY(3px); box-shadow:0 1px 0 var(--edge)}
+.brand{flex:1; font-size:clamp(22px,5vw,32px); font-weight:800; margin:0; line-height:1}
+.brand span:nth-child(1){color:#E8573F}
+.brand span:nth-child(2){color:#1FA37A}
+.brand span:nth-child(3){color:#3D6FE0}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .brand span:nth-child(1){color:var(--coral)}
+  :root:not([data-theme="light"]) .brand span:nth-child(2){color:var(--mint)}
+  :root:not([data-theme="light"]) .brand span:nth-child(3){color:var(--blue)}
+}
+#stars{background:var(--sun); color:var(--on-color); cursor:default}
+#stars.pop{animation:pop .4s}
+#homeBtn[hidden]{display:none}
+
+main{max-width:960px; margin:0 auto; padding:8px 16px 40px}
+.screen[hidden]{display:none}
+
+/* Home */
+.hello{font-size:clamp(20px,4.5vw,26px); font-weight:700; margin:8px 4px 16px; color:var(--muted)}
+.tiles{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:16px}
+.tile-btn{
+  background:var(--c); color:var(--on-color);
+  border:4px solid var(--edge); border-radius:28px;
+  box-shadow:0 8px 0 var(--edge);
+  padding:16px 10px 12px; min-height:150px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  font-size:20px; font-weight:800; line-height:1.1; text-align:center;
+  transition:transform .08s;
+}
+.tile-btn .ic{font-size:54px; line-height:1}
+.tile-btn:active{transform:translateY(6px); box-shadow:0 2px 0 var(--edge)}
+.note{margin:28px 4px 0; font-size:16px; color:var(--muted); max-width:60ch}
+
+/* Game */
+.progress{display:flex; justify-content:center; gap:10px; margin:6px 0 10px}
+.dot{width:34px; height:34px; border-radius:50%; border:3px solid var(--edge); background:var(--card);
+  display:flex; align-items:center; justify-content:center; font-size:20px}
+.dot.on{background:var(--sun)}
+.gname{text-align:center; font-size:22px; font-weight:800; margin:0}
+.prompt{
+  background:var(--card); border:4px solid var(--edge); border-radius:32px;
+  box-shadow:0 8px 0 var(--edge);
+  padding:18px 14px 14px; margin:12px auto 26px; max-width:640px; text-align:center;
+}
+.row{display:flex; justify-content:center; gap:12px; flex-wrap:wrap}
+.tile{
+  width:clamp(58px,15vw,92px); height:clamp(68px,17vw,104px);
+  border:4px solid var(--edge); border-radius:20px; background:var(--sky);
+  font-size:clamp(42px,11vw,70px); font-weight:800; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.tile.blank{border-style:dashed; color:var(--muted); background:transparent; animation:breathe 1.6s ease-in-out infinite}
+.tile.filled{background:var(--mint); color:var(--on-color); border-style:solid; animation:pop .4s}
+.pic{font-size:clamp(84px,22vw,130px); line-height:1.1}
+.word{font-size:clamp(34px,8vw,52px); font-weight:800; display:flex; align-items:center; justify-content:center; gap:4px; margin-top:6px}
+.word .tile{width:clamp(48px,12vw,66px); height:clamp(56px,13vw,74px); font-size:clamp(34px,8vw,52px)}
+.ear{font-size:clamp(70px,18vw,110px); line-height:1.1}
+.line{font-size:clamp(26px,6vw,38px); font-weight:800; line-height:1.3}
+.gap{display:inline-block; min-width:2.4em; border-bottom:5px dashed var(--muted); color:var(--muted); animation:breathe 1.6s ease-in-out infinite}
+.gap.filled{color:#1FA37A; border-bottom-color:transparent; animation:pop .4s}
+.cap{margin:10px 0 8px; font-size:18px; color:var(--muted); font-weight:700}
+.hear{
+  border:3px solid var(--edge); background:var(--sky); border-radius:999px;
+  font-size:20px; font-weight:800; padding:6px 20px; box-shadow:0 4px 0 var(--edge);
+}
+.hear:active{transform:translateY(3px); box-shadow:0 1px 0 var(--edge)}
+
+.opts{display:grid; gap:16px; max-width:640px; margin:0 auto; grid-template-columns:repeat(3,1fr)}
+.opts.n4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:480px){ .opts.n4{grid-template-columns:repeat(2,1fr)} }
+.opt{
+  background:var(--c); color:var(--on-color);
+  border:4px solid var(--edge); border-radius:28px; box-shadow:0 8px 0 var(--edge);
+  min-height:clamp(110px,26vw,150px);
+  font-size:clamp(60px,15vw,96px); font-weight:800; line-height:1;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  transition:transform .08s, opacity .2s;
+}
+.opt:active{transform:translateY(6px); box-shadow:0 2px 0 var(--edge)}
+.opt.word{font-size:clamp(46px,12vw,70px)}
+.opt .w{font-size:clamp(20px,5vw,28px)}
+.opt.wrong{animation:wiggle .45s; opacity:.35; pointer-events:none}
+.opt.right{background:var(--mint); animation:pop .45s}
+.opt.right::after{content:"✔"; font-size:28px}
+.opt.pic{font-size:clamp(64px,17vw,100px)}
+.tile.snd{padding:0; cursor:pointer; box-shadow:0 5px 0 var(--edge); color:var(--ink)}
+.tile.snd:active{transform:translateY(4px); box-shadow:0 1px 0 var(--edge)}
+.tile.vow{background:var(--pink); color:var(--on-color)}
+.tile.lit{background:var(--sun); color:var(--on-color)}
+
+/* Match */
+.match{display:grid; grid-template-columns:1fr 1fr; gap:22px; max-width:520px; margin:0 auto}
+.col{display:flex; flex-direction:column; gap:14px}
+.mbtn{
+  background:var(--card); border:4px solid var(--edge); border-radius:24px; box-shadow:0 6px 0 var(--edge);
+  min-height:92px; font-size:58px; font-weight:800; line-height:1;
+}
+.mbtn.let{background:var(--sun); color:var(--on-color)}
+.mbtn.sel{outline:6px solid var(--blue); outline-offset:3px; transform:scale(1.04)}
+.mbtn.done{background:var(--mint); color:var(--on-color); opacity:.75; pointer-events:none}
+.mbtn.wrong{animation:wiggle .45s}
+
+/* Done */
+.done{text-align:center; padding-top:20px}
+.trophy{font-size:clamp(110px,28vw,170px); line-height:1; animation:pop .6s}
+.done h2{font-size:clamp(34px,8vw,52px); margin:6px 0}
+.won{font-size:44px; letter-spacing:4px; margin:0 0 22px}
+.bigbtns{display:flex; flex-wrap:wrap; gap:16px; justify-content:center}
+.big{
+  border:4px solid var(--edge); border-radius:999px; box-shadow:0 7px 0 var(--edge);
+  font-size:24px; font-weight:800; padding:12px 28px; background:var(--c); color:var(--on-color);
+}
+.big:active{transform:translateY(5px); box-shadow:0 2px 0 var(--edge)}
+
+/* Sing */
+.songs{display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.song{background:var(--card); border:4px solid var(--edge); border-radius:28px; box-shadow:0 8px 0 var(--edge); padding:18px 20px}
+.song h3{margin:0 0 8px; font-size:26px; display:flex; align-items:center; gap:8px}
+.ln{margin:0; font-size:22px; line-height:1.5; border-radius:10px; padding:0 8px; transition:background .2s}
+.ln.on{background:var(--sun); color:var(--on-color)}
+.song .big{margin-top:14px; font-size:20px; padding:8px 22px}
+
+/* Kakahra chart */
+.cons{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; max-width:760px; margin:10px auto}
+.cchip{border:3px solid var(--edge); background:var(--card); border-radius:16px; box-shadow:0 4px 0 var(--edge);
+  font-size:22px; font-weight:800; min-width:56px; height:50px; padding:0 10px}
+.cchip.on{background:var(--sun); color:var(--on-color)}
+.bgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; max-width:720px; margin:18px auto 22px}
+@media (min-width:560px){ .bgrid{grid-template-columns:repeat(4,1fr)} }
+@media (min-width:820px){ .bgrid{grid-template-columns:repeat(6,1fr)} }
+.bcard{background:var(--c); color:var(--on-color); border:4px solid var(--edge); border-radius:22px; box-shadow:0 6px 0 var(--edge);
+  min-height:88px; font-size:clamp(28px,7vw,40px); font-weight:800}
+.bcard:active{transform:translateY(4px); box-shadow:0 2px 0 var(--edge)}
+.bcard.on{outline:6px solid var(--blue); outline-offset:3px; transform:scale(1.06)}
+.opt.syl{font-size:clamp(34px,9vw,56px)}
+.bcard .sm{margin-left:8px; color:var(--on-color); opacity:.85}
+.bcard.lcc{font-size:clamp(32px,8vw,44px)}
+
+/* Effects */
+.fly{position:fixed; z-index:60; font-size:56px; margin:-28px 0 0 -28px; pointer-events:none;
+  transition:transform .8s cubic-bezier(.45,-.35,.6,1)}
+#toast{
+  position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom,0px)); z-index:55;
+  transform:translate(-50%,140%); transition:transform .25s;
+  background:var(--sun); color:var(--on-color); border:4px solid var(--edge); border-radius:999px;
+  box-shadow:0 6px 0 var(--edge); font-size:28px; font-weight:800; padding:8px 28px; white-space:nowrap;
+}
+#toast.show{transform:translate(-50%,0)}
+.confetti{position:fixed; top:-60px; z-index:50; pointer-events:none; font-size:34px; animation:fall linear forwards}
+
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes wiggle{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px) rotate(-4deg)}40%{transform:translateX(10px) rotate(4deg)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important}
+}
+</style>
+</head>
+<body>
+<header>
+  <button class="chip home" id="homeBtn" aria-label="Back to all games" hidden>🏠 Games</button>
+  <h1 class="brand"><span>A</span><span>B</span><span>C</span> Star Games</h1>
+  <button class="chip" id="muteBtn" aria-label="Sound on or off">🔊</button>
+  <div class="chip" id="stars" aria-label="Stars earned">⭐ <span id="starNum">0</span></div>
+</header>
+
+<main>
+  <section class="screen" id="home">
+    <p class="hello">Pick a game! Letters, sounds, reading and rhymes.</p>
+    <div class="tiles" id="tiles"></div>
+    <p class="note">For grown-ups: keep the sound on. Every question is read out loud, and the 🔊 button repeats it. Wrong taps just wiggle, so your child can keep trying.</p>
+  </section>
+
+  <section class="screen" id="game" hidden>
+    <p class="gname" id="gname"></p>
+    <div class="progress" id="progress"></div>
+    <div id="stage"></div>
+  </section>
+
+  <section class="screen done" id="done" hidden>
+    <div class="trophy">🏆</div>
+    <h2>You did it!</h2>
+    <p class="won" id="won"></p>
+    <div class="bigbtns">
+      <button class="big" id="againBtn" style="--c:var(--mint)">🔁 Play again</button>
+      <button class="big" id="moreBtn" style="--c:var(--sun)">🎮 More games</button>
+    </div>
+  </section>
+
+  <section class="screen" id="sing" hidden>
+    <p class="gname">Sing along</p>
+    <p class="cap" style="text-align:center">Tap Sing and follow the yellow line</p>
+    <div class="songs" id="songs"></div>
+  </section>
+  <section class="screen" id="small" hidden>
+    <p class="gname">🔡 Small letters</p>
+    <p class="cap" style="text-align:center">Big letter and its small letter. Tap a box to hear it</p>
+    <div class="bgrid" id="lcgrid"></div>
+    <div class="bigbtns">
+      <button class="big" id="lcAll" style="--c:var(--sun)">▶ Read all</button>
+      <button class="big" id="lcQuiz" style="--c:var(--mint)">🔎 Quiz me</button>
+    </div>
+  </section>
+
+  <section class="screen" id="bara" hidden>
+    <p class="gname">🔤 Kakahra chart</p>
+    <p class="cap" style="text-align:center">Pick a letter, then tap a box to hear it</p>
+    <div class="cons" id="cons"></div>
+    <div class="bgrid" id="bgrid"></div>
+    <div class="bigbtns">
+      <button class="big" id="baraAll" style="--c:var(--sun)">▶ Read all</button>
+      <button class="big" id="baraQuiz" style="--c:var(--mint)">🎯 Quiz me</button>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const LET = "ABCDEFGHIJKLM".split("");
+const SAY = {A:"ay",B:"bee",C:"see",D:"dee",E:"ee",F:"eff",G:"jee",H:"aitch",I:"eye",J:"jay",K:"kay",L:"el",M:"em"};
+const PIC = {A:["🍎","Apple"],B:["⚽","Ball"],C:["🐱","Cat"],D:["🐶","Dog"],E:["🐘","Elephant"],F:["🐟","Fish"],
+  G:["🍇","Grapes"],H:["🏠","House"],I:["🍦","Ice cream"],J:["🧃","Juice"],K:["🪁","Kite"],L:["🦁","Lion"],M:["🥭","Mango"]};
+const COLORS = ["var(--sun)","var(--mint)","var(--blue)","var(--pink)","var(--coral)"];
+const PRAISE = ["Great job!","Super!","Well done!","You're a star!","Yay!","Wow, clever!"];
+const rnd = n => Math.floor(Math.random()*n);
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const letterOpts = (ans,n) => shuffle([ans, ...shuffle(LET.filter(x=>x!==ans)).slice(0,n-1)]).map(v=>({v, html:v}));
+const range = (a,b) => Array.from({length:b-a+1}, (_,i)=>a+i);
+
+/* Each game keeps a shuffled "deck" saved on this device. Questions are dealt from it
+   without repeats, so the next visit continues with letters not asked last time.
+   When the deck runs out, it is reshuffled. */
+function draw(id, pool, used){
+  let deck = [];
+  try { deck = JSON.parse(localStorage.getItem("deck:"+id) || "[]"); } catch(e){}
+  if (!Array.isArray(deck)) deck = [];
+  deck = deck.filter(k => pool.includes(k));
+  let pick = deck.find(k => !used.has(k));
+  if (pick === undefined){
+    deck = shuffle(pool.filter(k => !used.has(k)));
+    if (!deck.length) deck = shuffle(pool);
+    pick = deck[0];
+  }
+  deck.splice(deck.indexOf(pick), 1);
+  used.add(pick);
+  try { localStorage.setItem("deck:"+id, JSON.stringify(deck)); } catch(e){}
+  return pick;
+}
+
+/* ---------- Sound & speech ---------- */
+let muted = false, voice = null, ac = null;
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  voice = vs.find(v=>/en[-_]IN/i.test(v.lang)) || vs.find(v=>/en[-_]GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
+}
+if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text, onend){
+  if (muted || !("speechSynthesis" in window)){ if (onend) setTimeout(onend, 900); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  if (voice) u.voice = voice;
+  u.rate = .85; u.pitch = 1.15;
+  if (onend) u.onend = onend;
+  setTimeout(()=>speechSynthesis.speak(u), 60);
+}
+function tone(freqs, dur, type, gap){
+  if (muted) return;
+  try{
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    const t0 = ac.currentTime;
+    freqs.forEach((f,i)=>{
+      const o = ac.createOscillator(), g = ac.createGain(), s = t0 + i*gap;
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001,s); g.gain.exponentialRampToValueAtTime(.22,s+.02); g.gain.exponentialRampToValueAtTime(.0001,s+dur+.15);
+      o.connect(g).connect(ac.destination); o.start(s); o.stop(s+dur+.2);
+    });
+  }catch(e){}
+}
+const ding = () => tone([523,659,784,1047], .12, "triangle", .09);
+const boop = () => tone([240,190], .14, "sine", .12);
+
+/* ---------- Stars ---------- */
+let stars = 0;
+try { stars = parseInt(localStorage.getItem("abcStars")||"0",10) || 0; } catch(e){}
+$("#starNum").textContent = stars;
+function addStar(){
+  stars++; $("#starNum").textContent = stars;
+  try { localStorage.setItem("abcStars", String(stars)); } catch(e){}
+  const s = $("#stars"); s.classList.remove("pop"); void s.offsetWidth; s.classList.add("pop");
+}
+function flyStar(from){
+  const a = from.getBoundingClientRect(), b = $("#stars").getBoundingClientRect();
+  const x = a.left + a.width/2, y = a.top + a.height/2;
+  const el = document.createElement("div");
+  el.className = "fly"; el.textContent = "⭐"; el.style.left = x+"px"; el.style.top = y+"px";
+  document.body.appendChild(el);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    el.style.transform = `translate(${b.left+b.width/2-x}px,${b.top+b.height/2-y}px) scale(.45)`;
+  }));
+  setTimeout(()=>{ el.remove(); addStar(); }, 820);
+}
+let toastT;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("show"), 1300);
+}
+
+/* ---------- Question makers ---------- */
+function qFind(used){
+  const t = draw("find", LET, used);
+  return { ear:true, cap:"Listen, then tap the letter", speak:`Find the letter, ${SAY[t]}.`, answer:t, options:letterOpts(t,4), kind:"" };
+}
+function qAfter(used){
+  const i = draw("after", range(0,11), used);
+  const row = (i>0 ? [LET[i-1]] : []).concat([LET[i], null]);
+  return { row, cap:"What comes after?", speak:`What comes after ${SAY[LET[i]]}?`, answer:LET[i+1], options:letterOpts(LET[i+1],3), kind:"" };
+}
+function qBefore(used){
+  const i = draw("before", range(1,12), used);
+  const row = [null, LET[i]].concat(i<12 ? [LET[i+1]] : []);
+  return { row, cap:"What comes before?", speak:`What comes before ${SAY[LET[i]]}?`, answer:LET[i-1], options:letterOpts(LET[i-1],3), kind:"" };
+}
+function qBetween(used){
+  const i = draw("between", range(1,11), used);
+  return { row:[LET[i-1], null, LET[i+1]], cap:"What comes in between?", speak:`What comes between ${SAY[LET[i-1]]} and ${SAY[LET[i+1]]}?`,
+    answer:LET[i], options:letterOpts(LET[i],3), kind:"" };
+}
+function qFill(used){
+  const idx = draw("fill", range(0,12), used);
+  const lo = Math.max(0, idx-4), hi = Math.min(8, idx);
+  const s = lo + rnd(hi-lo+1), b = idx - s;
+  const row = LET.slice(s, s+5).map((l,k)=> k===b ? null : l);
+  return { row, cap:"Which letter is missing?", speak:"Which letter is missing?", answer:LET[s+b], options:letterOpts(LET[s+b],3), kind:"" };
+}
+function qFirst(used){
+  const t = draw("first", LET, used);
+  const [emo, name] = PIC[t];
+  return { pic:emo, rest:name.slice(1), cap:"Write the first letter", speak:`${name}. ${name} starts with which letter?`,
+    answer:t, options:letterOpts(t,3), kind:"" };
+}
+const RHYME_Q = [
+  {line:"Twinkle, twinkle, little ___", sp:"Twinkle, twinkle, little... what?", ans:"star", o:[["star","⭐"],["moon","🌙"],["sun","☀️"]]},
+  {line:"Up above the world so ___", sp:"Up above the world so... what?", ans:"high", o:[["high","⬆️"],["low","⬇️"],["slow","🐢"]]},
+  {line:"Like a ___ in the sky", sp:"Like a... what... in the sky?", ans:"diamond", o:[["diamond","💎"],["ball","⚽"],["fish","🐟"]]},
+  {line:"Star light, star ___", sp:"Star light, star... what?", ans:"bright", o:[["bright","🌟"],["dark","🌑"],["cat","🐱"]]},
+  {line:"First ___ I see tonight", sp:"First... what... I see tonight?", ans:"star", o:[["star","⭐"],["tree","🌳"],["bus","🚌"]]},
+  {line:"Have the ___ I wish tonight", sp:"Have the... what... I wish tonight?", ans:"wish", o:[["wish","🌠"],["fish","🐟"],["dish","🍽️"]]},
+];
+function qRhyme(used){
+  const k = draw("rhyme", range(0, RHYME_Q.length-1), used);
+  const r = RHYME_Q[k];
+  return { line:r.line, cap:"Which word is missing?", speak:r.sp + " " + r.o.map(x=>x[0]).join(", or "),
+    answer:r.ans, kind:"word",
+    options: shuffle(r.o).map(([w,e])=>({v:w, html:`<span>${e}</span><span class="w">${w}</span>`})) };
+}
+
+/* Phonics: short letter sounds, spelled so the voice reads them as sounds */
+const SOUND = {A:"aah",B:"buh",C:"kuh",D:"duh",E:"eh",F:"fuh",G:"guh",H:"huh",I:"ih",J:"juh",K:"kuh",L:"luh",M:"muh"};
+function qSound(used){
+  const t = draw("sounds", LET, used), s = SOUND[t];
+  // never offer two letters with the same sound (C and K)
+  const others = shuffle(LET.filter(x => x !== t && SOUND[x] !== s)).slice(0,2);
+  return { ear:true, cap:"Which letter makes this sound?",
+    speak:`Which letter says... ${s}? ${s}, ${s}.`,
+    answer:t, kind:"",
+    options: shuffle([t, ...others]).map(v=>({v, html:v})),
+    after:`${SAY[t]} says ${s}, ${s}, ${PIC[t][1]}!`,
+    wrongSay: v => `That is ${SAY[v]}. ${SAY[v]} says ${SOUND[v]}. Try again!` };
+}
+/* Reading: 3-letter CVC words */
+Object.assign(SOUND, {N:"nuh",O:"aw",P:"puh",R:"ruh",S:"suh",T:"tuh",U:"uh",V:"vuh",W:"wuh"});
+Object.assign(SAY, {N:"en",O:"oh",P:"pee",R:"ar",S:"ess",T:"tee",U:"you",V:"vee",W:"double you"});
+const WORDS = {CAT:"🐱",RAT:"🐀",BAT:"🦇",HAT:"🎩",VAN:"🚐",PAN:"🍳",MAP:"🗺️",CAP:"🧢",
+  DOG:"🐶",LOG:"🪵",PIG:"🐷",PIN:"📌",HEN:"🐔",PEN:"🖊️",TEN:"🔟",BED:"🛏️",NET:"🥅",LEG:"🦵",
+  WEB:"🕸️",SUN:"☀️",BUS:"🚌",CUP:"☕",BUG:"🐛",NUT:"🥜"};
+function qRead(used){
+  const list = Object.keys(WORDS);
+  const w = draw("read", list, used);
+  const rest = list.filter(x => x !== w);
+  // one look-alike word (same ending, or same first letter) so he has to really read it
+  const near = shuffle(rest.filter(x => x.slice(1) === w.slice(1)))[0]
+            || shuffle(rest.filter(x => x[0] === w[0] || x[1] === w[1]))[0];
+  const pool = shuffle(rest.filter(x => x !== near));
+  const opts = near ? [w, near, pool[0]] : [w, pool[0], pool[1]];
+  const word = w.toLowerCase();
+  const spelled = w.split("").map(c => SAY[c]).join(", ");
+  return { cvc:w, cap:"Read the word, then tap its picture. Tap a letter to hear its name.",
+    speak:"Read this word, then tap its picture.",
+    hear:`${word}. ${word}.`, hearLabel:"🔊 Say the word",
+    answer:w, kind:"pic",
+    options: shuffle(opts).map(v => ({v, html:WORDS[v]})),
+    after:`${word}! ${spelled}. ${word}!`,
+    wrongSay: v => `That is a ${v.toLowerCase()}. Try again!` };
+}
+
+/* Small letters a to z */
+const ALL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+Object.assign(SAY, {Q:"cue",X:"ex",Y:"why",Z:"zed"});
+// look-alike small letters, used as tricky choices so he learns to tell them apart
+const LOOK = {b:"dpq",d:"bpq",p:"qbd",q:"pdb",m:"nw",n:"muh",u:"nv",h:"nb",i:"jl",j:"ig",l:"it",
+  a:"oe",e:"ca",c:"oe",o:"ca",g:"qy",y:"gv",v:"wu",w:"vm",t:"fl",f:"tj",r:"nv",s:"zc",z:"sx",x:"zk",k:"hx"};
+function qSmall(used){
+  const t = draw("small", ALL, used), lc = t.toLowerCase();
+  const tricky = shuffle((LOOK[lc] || "").split("")).slice(0,2);
+  const rest = shuffle(ALL.map(x=>x.toLowerCase()).filter(x => x !== lc && !tricky.includes(x)));
+  const opts = shuffle([lc, ...tricky, ...rest].slice(0,4));
+  const showBig = rnd(2) === 0;
+  return { row: showBig ? [t] : null, ear: !showBig,
+    cap: showBig ? "Find the small letter for this big letter" : "Listen, then tap the small letter",
+    speak: showBig ? `This is big ${SAY[t]}. Find small ${SAY[t]}.` : `Find small ${SAY[t]}.`,
+    answer: lc, kind:"",
+    options: opts.map(v => ({v, html:v})),
+    after: `Big ${SAY[t]}, small ${SAY[t]}!`,
+    wrongSay: v => `That is small ${SAY[v.toUpperCase()]}. Try again!` };
+}
+
+/* Kakahra in English letters: consonant + vowel ending */
+const CONS = [["K","k"],["G","g"],["Ch","ch"],["J","j"],["T","t"],["D","d"],["N","n"],["P","p"],["B","b"],
+  ["M","m"],["Y","y"],["R","r"],["L","l"],["V","v"],["S","s"],["Sh","sh"],["H","h"]];
+// [shown ending, how the voice should say it]
+const VOW = [["a","uh"],["aa","ah"],["i","ih"],["ee","ee"],["u","oo"],["oo","ooo"],
+  ["e","ay"],["ai","eh"],["o","oh"],["au","aw"],["an","un"],["ah","uh-h"]];
+const syl = (ci,vi) => ({ en: CONS[ci][0] + VOW[vi][0], snd: CONS[ci][1] + VOW[vi][1] });
+function qBara(used){
+  const ci = draw("bara", range(0, CONS.length-1), used);
+  // choices that sound clearly different from each other
+  const pick = shuffle([0,1,2,3,4,6,8,9]).slice(0,4), s = syl(ci, pick[0]);
+  return { ear:true, cap:"Listen, then tap what you hear", answer:s.en, kind:"syl",
+    speak:`Which one says ${s.snd}? ${s.snd}.`,
+    options: shuffle(pick).map(vi => { const x = syl(ci,vi); return {v:x.en, html:x.en}; }),
+    after: s.snd + "!",
+    wrongSay: v => { const vi = VOW.findIndex(w => CONS[ci][0] + w[0] === v);
+      return `That says ${syl(ci,vi).snd}. Try again!`; } };
+}
+
+const GAMES = [
+  {id:"find",   icon:"🔍", name:"Find the letter",     c:"var(--sun)",   rounds:5, make:qFind},
+  {id:"after",  icon:"➡️", name:"What comes after?",   c:"var(--mint)",  rounds:5, make:qAfter},
+  {id:"before", icon:"⬅️", name:"What comes before?",  c:"var(--blue)",  rounds:5, make:qBefore},
+  {id:"between",icon:"↔️", name:"In between",          c:"var(--pink)",  rounds:5, make:qBetween},
+  {id:"fill",   icon:"🧩", name:"Fill the blank",      c:"var(--coral)", rounds:5, make:qFill},
+  {id:"first",  icon:"✏️", name:"Write the letter",    c:"var(--sun)",   rounds:5, make:qFirst},
+  {id:"match",  icon:"🔗", name:"Match it",            c:"var(--mint)",  rounds:3, match:true},
+  {id:"small",  icon:"🔡", name:"Small letters",       c:"var(--pink)",  chart:"small"},
+  {id:"smallq", icon:"🔎", name:"Find small letter",   c:"var(--sun)",   rounds:5, make:qSmall},
+  {id:"sounds", icon:"🗣️", name:"Letter sounds",       c:"var(--coral)", rounds:5, make:qSound},
+  {id:"read",   icon:"📖", name:"Read words",          c:"var(--mint)",  rounds:5, make:qRead},
+  {id:"rhyme",  icon:"⭐", name:"Rhyme quiz",          c:"var(--blue)",  rounds:5, make:qRhyme},
+  {id:"sing",   icon:"🎵", name:"Sing rhymes",         c:"var(--pink)",  sing:true},
+  {id:"chart",  icon:"🔤", name:"Kakahra chart",       c:"var(--sun)",   chart:true},
+  {id:"bara",   icon:"🎯", name:"Kakahra quiz",        c:"var(--blue)",  rounds:5, make:qBara},
+];
+
+/* ---------- Screens ---------- */
+let G = null, round = 0, used = new Set(), locked = false, curQ = null, singing = 0, playId = 0;
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.hidden = s.id !== id);
+  $("#homeBtn").hidden = id === "home";
+  window.scrollTo(0,0);
+}
+function goHome(){ singing++; playId++; if ("speechSynthesis" in window) speechSynthesis.cancel(); show("home"); }
+
+$("#tiles").innerHTML = GAMES.map(g=>
+  `<button class="tile-btn" data-g="${g.id}" style="--c:${g.c}"><span class="ic">${g.icon}</span>${g.name}</button>`).join("");
+$("#tiles").addEventListener("click", e=>{
+  const b = e.target.closest(".tile-btn"); if (!b) return;
+  const g = GAMES.find(x=>x.id===b.dataset.g);
+  g.sing ? openSing() : g.chart === "small" ? openSmall() : g.chart ? openBara() : startGame(g);
+});
+$("#homeBtn").onclick = goHome;
+$("#moreBtn").onclick = goHome;
+$("#againBtn").onclick = ()=> startGame(G);
+$("#muteBtn").onclick = ()=>{
+  muted = !muted; $("#muteBtn").textContent = muted ? "🔇" : "🔊";
+  if (muted && "speechSynthesis" in window) speechSynthesis.cancel();
+};
+
+function startGame(g){
+  G = g; round = 0; used = new Set(); playId++;
+  $("#gname").textContent = g.icon + " " + g.name;
+  show("game"); drawProgress(); next();
+}
+function drawProgress(){
+  $("#progress").innerHTML = Array.from({length:G.rounds},(_,i)=>
+    `<span class="dot ${i<round?"on":""}">${i<round?"⭐":""}</span>`).join("");
+}
+function next(){
+  if (round >= G.rounds) return finish();
+  G.match ? renderMatch() : renderQ(G.make(used));
+}
+function roundWon(fromEl, extra){
+  flyStar(fromEl); ding();
+  const p = PRAISE[rnd(PRAISE.length)]; toast("🌟 " + p); say(extra ? p + " " + extra : p);
+  const id = playId;
+  setTimeout(()=>{ if (id !== playId) return; round++; drawProgress(); next(); }, extra ? 3200 : 1600);
+}
+
+function renderQ(q){
+  curQ = q; locked = false;
+  let top = "";
+  if (q.row)  top = `<div class="row">${q.row.map(c=> c===null ? `<span class="tile blank" data-blank>?</span>` : `<span class="tile">${c}</span>`).join("")}</div>`;
+  if (q.pic)  top = `<div class="pic">${q.pic}</div><div class="word"><span class="tile blank" data-blank>?</span>${q.rest}</div>`;
+  if (q.ear)  top = `<div class="ear">👂</div>`;
+  if (q.line) top = `<div class="line">${q.line.replace("___",'<span class="gap" data-blank>?</span>')}</div>`;
+  if (q.cvc)  top = `<div class="row" data-cvc>${q.cvc.split("").map(ch =>
+                 `<button class="tile snd ${"AEIOU".includes(ch) ? "vow" : ""}" data-ch="${ch}" aria-label="${ch}">${ch}</button>`).join("")}</div>`;
+  $("#stage").innerHTML =
+    `<div class="prompt">${top}<p class="cap">${q.cap}</p><button class="hear">${q.hearLabel || "🔊 Hear again"}</button></div>
+     <div class="opts n${q.options.length}">${q.options.map((o,i)=>
+       `<button class="opt ${q.kind}" data-v="${o.v}" aria-label="${o.v}" style="--c:${COLORS[(i+round)%COLORS.length]}">${o.html}</button>`).join("")}</div>`;
+  $("#stage .hear").onclick = ()=> say(q.hear || q.speak);
+  const cvcRow = $("#stage [data-cvc]");
+  if (cvcRow) cvcRow.onclick = e=>{
+    const t = e.target.closest(".snd"); if (!t) return;
+    cvcRow.querySelectorAll(".snd").forEach(x=>x.classList.remove("lit"));
+    t.classList.add("lit"); say(SAY[t.dataset.ch]);
+  };
+  $("#stage .opts").onclick = e=>{
+    const b = e.target.closest(".opt"); if (!b || locked) return;
+    if (b.dataset.v === q.answer){
+      locked = true; b.classList.add("right");
+      const blank = $("#stage [data-blank]");
+      if (blank){ blank.textContent = q.answer; blank.classList.add("filled"); }
+      if (cvcRow) cvcRow.querySelectorAll(".snd").forEach(x=>x.classList.add("lit"));
+      roundWon(b, q.after);
+    } else {
+      b.classList.add("wrong"); boop(); say(q.wrongSay ? q.wrongSay(b.dataset.v) : "Oops! Try again.");
+    }
+  };
+  say(q.speak);
+}
+
+function renderMatch(){
+  const ls = [0,1,2,3].map(()=>draw("match", LET, used)), rs = shuffle(ls);
+  let sel = null, done = 0;
+  $("#stage").innerHTML =
+    `<div class="prompt"><div class="ear" style="font-size:64px">🔗</div><p class="cap">Tap a letter, then its picture</p><button class="hear">🔊 Hear again</button></div>
+     <div class="match">
+       <div class="col">${ls.map(l=>`<button class="mbtn let" data-side="L" data-v="${l}">${l}</button>`).join("")}</div>
+       <div class="col">${rs.map(l=>`<button class="mbtn" data-side="R" data-v="${l}" aria-label="${PIC[l][1]}">${PIC[l][0]}</button>`).join("")}</div>
+     </div>`;
+  const intro = "Match each letter to its picture. Tap a letter, then tap its picture.";
+  $("#stage .hear").onclick = ()=> say(intro);
+  $("#stage .match").onclick = e=>{
+    const b = e.target.closest(".mbtn"); if (!b || b.classList.contains("done")) return;
+    const v = b.dataset.v, side = b.dataset.side;
+    if (!sel || sel.dataset.side === side){
+      if (sel) sel.classList.remove("sel");
+      sel = b; b.classList.add("sel");
+      say(side === "L" ? SAY[v] : PIC[v][1]);
+      return;
+    }
+    if (sel.dataset.v === v){
+      sel.classList.remove("sel"); sel.classList.add("done"); b.classList.add("done");
+      done++; sel = null;
+      if (done === 4){ roundWon(b); }
+      else { ding(); say(`${SAY[v]} for ${PIC[v][1]}!`); }
+    } else {
+      b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong");
+      boop(); say("Oops! Try again.");
+    }
+  };
+  say(intro);
+}
+
+function finish(){
+  $("#won").textContent = "⭐".repeat(G.rounds);
+  show("done"); ding(); say("Hooray! You did it! You won " + G.rounds + " stars!");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    for (let i=0;i<26;i++){
+      const c = document.createElement("span");
+      c.className = "confetti"; c.textContent = ["⭐","✨","🌟","🎉"][rnd(4)];
+      c.style.left = rnd(100)+"vw"; c.style.animationDuration = (2+Math.random()*2)+"s"; c.style.animationDelay = (Math.random()*.6)+"s";
+      document.body.appendChild(c); setTimeout(()=>c.remove(), 5000);
+    }
+  }
+}
+
+/* ---------- Sing along ---------- */
+const SONGS = [
+  {t:"⭐ Twinkle Twinkle", lines:["Twinkle, twinkle, little star,","How I wonder what you are!","Up above the world so high,","Like a diamond in the sky.","Twinkle, twinkle, little star,","How I wonder what you are!"]},
+  {t:"🌠 Star Light, Star Bright", lines:["Star light, star bright,","First star I see tonight;","I wish I may, I wish I might,","Have the wish I wish tonight."]},
+];
+function openSing(){
+  $("#songs").innerHTML = SONGS.map((s,i)=>
+    `<div class="song"><h3>${s.t}</h3>${s.lines.map(l=>`<p class="ln">${l}</p>`).join("")}
+     <button class="big" data-s="${i}" style="--c:var(--sun)">▶ Sing</button></div>`).join("");
+  show("sing");
+}
+$("#songs").addEventListener("click", e=>{
+  const b = e.target.closest("[data-s]"); if (!b) return;
+  const token = ++singing;
+  document.querySelectorAll(".ln").forEach(l=>l.classList.remove("on"));
+  const lines = [...b.parentElement.querySelectorAll(".ln")];
+  let i = 0;
+  const step = ()=>{
+    if (token !== singing) return;
+    lines.forEach(l=>l.classList.remove("on"));
+    if (i >= lines.length) return;
+    lines[i].classList.add("on");
+    say(lines[i].textContent, ()=>{ i++; step(); });
+  };
+  step();
+});
+
+/* ---------- Small letters chart ---------- */
+const lcSay = L => `Big ${SAY[L]}, small ${SAY[L]}.`;
+function openSmall(){
+  $("#lcgrid").innerHTML = ALL.map((L,i)=>
+    `<button class="bcard lcc" data-l="${L}" aria-label="${L} ${L.toLowerCase()}" style="--c:${COLORS[i%COLORS.length]}">${L}<span class="sm">${L.toLowerCase()}</span></button>`).join("");
+  show("small");
+}
+$("#lcgrid").onclick = e=>{
+  const b = e.target.closest(".bcard"); if (!b) return;
+  singing++;
+  document.querySelectorAll("#lcgrid .bcard").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); say(lcSay(b.dataset.l));
+};
+$("#lcAll").onclick = ()=>{
+  const token = ++singing, cards = [...document.querySelectorAll("#lcgrid .bcard")];
+  let i = 0;
+  const step = ()=>{
+    if (token !== singing) return;
+    cards.forEach(x=>x.classList.remove("on"));
+    if (i >= cards.length) return;
+    cards[i].classList.add("on");
+    cards[i].scrollIntoView({block:"nearest", behavior:"smooth"});
+    say(lcSay(cards[i].dataset.l), ()=>{ i++; setTimeout(step, 300); });
+  };
+  step();
+};
+$("#lcQuiz").onclick = ()=>{ singing++; startGame(GAMES.find(g=>g.id==="smallq")); };
+
+/* ---------- Kakahra chart ---------- */
+let baraC = 0;
+function drawBara(){
+  $("#cons").innerHTML = CONS.map((c,i)=>`<button class="cchip ${i===baraC?"on":""}" data-c="${i}">${c[0]}</button>`).join("");
+  $("#bgrid").innerHTML = VOW.map((v,i)=>
+    `<button class="bcard" data-v="${i}" style="--c:${COLORS[i%COLORS.length]}">${syl(baraC,i).en}</button>`).join("");
+}
+function openBara(){ drawBara(); show("bara"); }
+$("#cons").onclick = e=>{
+  const b = e.target.closest(".cchip"); if (!b) return;
+  singing++; baraC = +b.dataset.c; drawBara(); say(syl(baraC,0).snd);
+};
+$("#bgrid").onclick = e=>{
+  const b = e.target.closest(".bcard"); if (!b) return;
+  singing++;
+  document.querySelectorAll(".bcard").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); say(syl(baraC, +b.dataset.v).snd);
+};
+$("#baraAll").onclick = ()=>{
+  const token = ++singing, cards = [...document.querySelectorAll(".bcard")];
+  let i = 0;
+  const step = ()=>{
+    if (token !== singing) return;
+    cards.forEach(x=>x.classList.remove("on"));
+    if (i >= cards.length) return;
+    cards[i].classList.add("on");
+    say(syl(baraC,i).snd, ()=>{ i++; setTimeout(step, 300); });
+  };
+  step();
+};
+$("#baraQuiz").onclick = ()=>{ singing++; startGame(GAMES.find(g=>g.id==="bara")); };
+
+show("home");
+</script>
+</body>
+</html>
